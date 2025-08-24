@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="sack0"
+config/name="SackGame"
 run/main_scene="res://scenes/gayl.tscn"
 config/features=PackedStringArray("4.4", "Forward Plus")
 config/icon="res://assets/icon.svg"
