@@ -1,0 +1,44 @@
+[gd_scene load_steps=6 format=3 uid="uid://c8fw38ejw3qc4"]
+
+[ext_resource type="Texture2D" uid="uid://30adgfovqdww" path="res://assets/placeholder-evil-skull-.png" id="1_jca7e"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xmpnf"]
+size = Vector2(78, 71)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_auq4b"]
+atlas = ExtResource("1_jca7e")
+region = Rect2(26, 0, 26, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fk0tg"]
+atlas = ExtResource("1_jca7e")
+region = Rect2(0, 0, 26, 20)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cg4ld"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_auq4b")
+}],
+"loop": true,
+"name": &"dead",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fk0tg")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="nme" type="CharacterBody2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(29, -25.5)
+shape = SubResource("RectangleShape2D_xmpnf")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CollisionShape2D"]
+position = Vector2(-4, -3.5)
+scale = Vector2(3.73077, 4.3)
+sprite_frames = SubResource("SpriteFrames_cg4ld")
